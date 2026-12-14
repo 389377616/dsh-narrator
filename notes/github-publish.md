@@ -40,7 +40,52 @@ progress-monitor
 
 > v0.12.3 曾打过 tag 与 Release，后来撤掉了；它的全部改动都含在 v0.12.4 里，下面的记录留着当过程稿。
 
-**当前要发**：`v0.12.5`
+**当前要发**：`v0.12.7`
+
+---
+
+### v0.12.7
+
+**Tag**：`v0.12.7`
+**Title**：`v0.12.7 — 桌面版设置页保存不再 403`
+
+**Release notes**：
+
+```markdown
+## 这个版本只修一个 bug
+
+桌面版（dsh-app:// 窗口）的设置页保存必然失败，返回 403
+`write-requires-browser-origin`，界面提示「宿主认为这次请求不是从浏览器发出的」。
+
+### 原因
+
+写路由额外要求浏览器 Fetch Metadata 头（`sec-fetch-site`），用来把
+「随便一个本地脚本 POST」抬到「必须刻意伪造浏览器头」。桌面版窗口文档的
+来源是自定义协议 `dsh-app://app`，Chromium 不给离开自定义协议的请求附加
+跨源元数据（origin / sec-fetch-site / referer 三者全缺），壳层转发给宿主
+时还会再显式删一遍这三个头。于是桌面版的每一个写请求都必然没有
+`sec-fetch-site`，照原判据必然被拒。
+
+### 修法
+
+明确的跨源照旧拒绝；头缺省不再当成「不是浏览器」。同机脚本与桌面版在
+头上确实无法区分，但这一闸本来就不是密码学边界，真正的跨源仍由
+loopback + Origin 判定（guard）兜住。
+
+### 装法
+
+```bash
+cp -r dsh-narrator ~/.dsh/profiles/desktop/node_modules/
+```
+
+profile 的 `package.json` 里 **`dependencies` 与 `dsh.profile.bundles` 两处都要加**，然后重启 DSH（`agent/pre-step` 是后端钩子，刷新页面不够）。
+
+详见 [README](README.md#安装)。
+
+### 测试
+
+全量 65 项单测 + 端到端探针全部通过。
+```
 
 ---
 

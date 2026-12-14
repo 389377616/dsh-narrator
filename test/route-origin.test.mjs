@@ -221,29 +221,41 @@ for (const origin of ['http://evil.example', 'https://attacker.test:8443', 'null
 }
 
 
-// ---- 11) 写路由要求浏览器来源：无 Sec-Fetch-Site 一律 403 ---------------
-// 这一条针对审计 P1：宿主的 ?token= 只保护 /api/*，插件路由绕过了它，
-// 于是「同机任意进程 curl 一下就能改注入内容」。浏览器必带 Sec-Fetch-Site，
-// 本地脚本通常不带——这个差别不构成密码学隔离，但把门槛抬到「必须伪造」。
+// ---- 11) 写路由的浏览器来源闸（桌面版例外，issue #3） ---------------------
+// 审计 P1 的原判据是「无 Sec-Fetch-Site 一律 403」。桌面版窗口文档来源是
+// 自定义协议 dsh-app://app，Chromium 不给离开自定义协议的请求附加跨源元
+// 数据，壳层转发时还显式删一遍——桌面版每个写请求都必然缺这个头，照原
+// 判据设置页保存永远失败。修法：明确的跨源照旧拒绝；缺头不再当成
+// 「不是浏览器」，真正的跨源仍由 guard（loopback + Origin）兜住。
 {
-  const before = JSON.parse((await call('/api/narrator/config')).body).config.silentSeconds
-  const noHeader = await call('/api/narrator/config', {
+  // 桌面版：缺 Sec-Fetch-Site、无 Origin → 放行并保存
+  const desktop = await call('/api/narrator/config', {
     method: 'POST',
     contentType: 'application/json',
     body: JSON.stringify({ config: { silentSeconds: 45 } }),
     secFetchSite: '',
   })
-  assert.equal(noHeader.status, 403, `无 Sec-Fetch-Site 的写请求应回 403，实际 ${noHeader.status}`)
-  assert.ok(noHeader.body.includes('write-requires-browser-origin'), noHeader.body)
+  assert.equal(desktop.status, 200, `桌面版（缺头无 Origin）写请求应放行，实际 ${desktop.status} ${desktop.body}`)
+  const saved = JSON.parse((await call('/api/narrator/config')).body).config.silentSeconds
+  assert.equal(saved, 45, '桌面版写请求应真的写进配置')
 
-  const after = JSON.parse((await call('/api/narrator/config')).body).config.silentSeconds
-  assert.equal(after, before, '被 403 拒绝的请求不得写进配置')
+  // 认不出的取值仍按可疑处理
+  const weird = await call('/api/narrator/config', {
+    method: 'POST',
+    origin: 'http://127.0.0.1:61201',
+    contentType: 'application/json',
+    body: JSON.stringify({ config: { silentSeconds: 46 } }),
+    secFetchSite: 'maybe-typo',
+  })
+  assert.equal(weird.status, 403, `认不出的 Sec-Fetch-Site 应拒绝，实际 ${weird.status}`)
+  assert.ok(weird.body.includes('write-requires-browser-origin'), weird.body)
 
-  // 明文有写尝试审计：被拒的那次要能在 /status 里看到
+  // 被拒的那次要进写审计尾巴
   const status = JSON.parse((await call('/api/narrator/status')).body)
-  const attempts = status.writeAttempts ?? []
-  assert.ok(attempts.length > 0, '被拒的写尝试应进入审计尾巴')
-  assert.ok(attempts.some((a) => a.ok === false && a.why === 'not-browser'), '审计里应标 not-browser')
+  assert.ok(
+    (status.writeAttempts ?? []).some((a) => a.ok === false && a.why === 'not-browser'),
+    '审计里应标 not-browser',
+  )
 }
 
 // ---- 12) 跨源的写请求即便带了 Sec-Fetch 也要被同源闸先挡住 ---------------

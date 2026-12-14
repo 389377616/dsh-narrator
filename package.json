@@ -1,56 +1,60 @@
-{
-  "name": "dsh-narrator",
-  "version": "0.12.6",
-  "description": "长思考进度旁白插件：模型长时间只思考不出声时，注入一段提示词让它自己用正文说清进展（不结束当前任务），并把这段原文显示在对话区左下角浮窗；附带以分钟为单位的图形设置卡。(Progress narrator for DeepSeek Harness: inject a reminder so the model narrates its own progress when silent too long, without ending the turn; mirrors that text in a lower-left overlay; ships a minutes-based settings card.)",
-  "type": "module",
-  "main": "lib/index.js",
-  "exports": {
-    ".": "./lib/index.js",
-    "./client": "./lib/client.js",
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "lib",
-    "assets",
-    "cordis.patch.yml",
-    "README.md",
-    "安装与功能说明.md",
-    "功能介绍.md",
-    "screenshots.json",
-    "LICENSE"
-  ],
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Asza-other/dsh-narrator.git"
-  },
-  "homepage": "https://github.com/Asza-other/dsh-narrator#readme",
-  "bugs": {
-    "url": "https://github.com/Asza-other/dsh-narrator/issues"
-  },
-  "dependencies": {},
-  "peerDependencies": {},
-  "keywords": [
-    "deepseek-harness",
-    "dsh",
-    "dsh-plugin",
-    "cordis",
-    "progress",
-    "narrator",
-    "long-thinking"
-  ],
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web"
-    }
-  },
-  "scripts": {
-    "test": "node --test test/apply.test.js test/client-render.test.mjs test/latest-cap.test.mjs test/pure.test.js test/route-origin.test.mjs test/route.test.mjs test/switch.test.mjs"
-  },
-  "license": "MIT"
+﻿{
+    "name":  "dsh-narrator",
+    "version":  "0.12.7",
+    "description":  "闀挎€濊€冭繘搴︽梺鐧芥彃浠讹細妯″瀷闀挎椂闂村彧鎬濊€冧笉鍑哄０鏃讹紝娉ㄥ叆涓€娈垫彁绀鸿瘝璁╁畠鑷繁鐢ㄦ鏂囪娓呰繘灞曪紙涓嶇粨鏉熷綋鍓嶄换鍔★級锛屽苟鎶婅繖娈靛師鏂囨樉绀哄湪瀵硅瘽鍖哄乏涓嬭娴獥锛涢檮甯︿互鍒嗛挓涓哄崟浣嶇殑鍥惧舰璁剧疆鍗°€?Progress narrator for DeepSeek Harness: inject a reminder so the model narrates its own progress when silent too long, without ending the turn; mirrors that text in a lower-left overlay; ships a minutes-based settings card.)",
+    "type":  "module",
+    "main":  "lib/index.js",
+    "exports":  {
+                    ".":  "./lib/index.js",
+                    "./client":  "./lib/client.js",
+                    "./package.json":  "./package.json"
+                },
+    "files":  [
+                  "lib",
+                  "assets",
+                  "cordis.patch.yml",
+                  "README.md",
+                  "瀹夎涓庡姛鑳借鏄?md",
+                  "鍔熻兘浠嬬粛.md",
+                  "screenshots.json",
+                  "LICENSE"
+              ],
+    "engines":  {
+                    "node":  "\u003e=18.0.0"
+                },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/389377616/dsh-narrator.git"
+                   },
+    "homepage":  "https://github.com/389377616/dsh-narrator#readme",
+    "bugs":  {
+                 "url":  "https://github.com/389377616/dsh-narrator/issues"
+             },
+    "dependencies":  {
+
+                     },
+    "peerDependencies":  {
+
+                         },
+    "keywords":  [
+                     "deepseek-harness",
+                     "dsh",
+                     "dsh-plugin",
+                     "cordis",
+                     "progress",
+                     "narrator",
+                     "long-thinking"
+                 ],
+    "dsh":  {
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           },
+                "client":  {
+                               "platform":  "web"
+                           }
+            },
+    "scripts":  {
+                    "test":  "node --test test/apply.test.js test/client-render.test.mjs test/latest-cap.test.mjs test/pure.test.js test/route-origin.test.mjs test/route.test.mjs test/switch.test.mjs"
+                },
+    "license":  "MIT"
 }
