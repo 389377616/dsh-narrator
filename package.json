@@ -1,4 +1,4 @@
-﻿{
+{
     "name":  "dsh-narrator",
     "version":  "0.12.7",
     "description":  "闀挎€濊€冭繘搴︽梺鐧芥彃浠讹細妯″瀷闀挎椂闂村彧鎬濊€冧笉鍑哄０鏃讹紝娉ㄥ叆涓€娈垫彁绀鸿瘝璁╁畠鑷繁鐢ㄦ鏂囪娓呰繘灞曪紙涓嶇粨鏉熷綋鍓嶄换鍔★級锛屽苟鎶婅繖娈靛師鏂囨樉绀哄湪瀵硅瘽鍖哄乏涓嬭娴獥锛涢檮甯︿互鍒嗛挓涓哄崟浣嶇殑鍥惧舰璁剧疆鍗°€?Progress narrator for DeepSeek Harness: inject a reminder so the model narrates its own progress when silent too long, without ending the turn; mirrors that text in a lower-left overlay; ships a minutes-based settings card.)",

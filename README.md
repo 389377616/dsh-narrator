@@ -1,4 +1,4 @@
-﻿# dsh-narrator
+# dsh-narrator
 
 > **鏈粨搴撴槸 fork锛屽嚭澶勪笌淇敼璇存槑**
 >
