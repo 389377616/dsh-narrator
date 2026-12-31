@@ -67,12 +67,31 @@ if (turnEnds && this.inbox.nextStep.length === 0) break;
 
 > 面向普通用户的图文版说明见 [安装与功能说明.md](安装与功能说明.md)（安装 + 配置 + 排错）和 [功能介绍.md](功能介绍.md)（不读源码也能看懂它解决什么问题）。下面这段是给开发者的速览。
 
-**1. 拷贝到 profile 的 `node_modules`**
+### 一条命令装（推荐，npm 渠道）
+
+包名是 `@weiconghu/dsh-narrator`（`dsh-narrator` 这个无 scope 的名字已被别人占用，别装错）：
+
+```bash
+dsh plugin add @weiconghu/dsh-narrator
+```
+
+在 `dsh web` 插件页「添加插件」里输入同一个包名 `@weiconghu/dsh-narrator` 效果一样。装完**重启 DSH**。
+
+> 插件名带 scope，手动装时依赖写法要写成 `npm:@weiconghu/dsh-narrator@<版本>`，别再写裸的 `dsh-narrator`。
+
+### 手动装（离线 / 源码目录）
+
+npm 渠道走不通时，克隆仓库自己装：
 
 ```bash
 git clone https://github.com/389377616/dsh-narrator.git
-cp -r dsh-narrator ~/.dsh/profiles/desktop/node_modules/dsh-narrator
-# Windows: %USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-narrator
+```
+
+**1. 拷贝到 profile 的 `node_modules`**
+
+```bash
+cp -r dsh-narrator ~/.dsh/profiles/desktop/node_modules/@weiconghu/dsh-narrator
+# Windows: %USERPROFILE%\.dsh\profiles\desktop\node_modules\@weiconghu\dsh-narrator
 ```
 
 `desktop` 换成你自己的 profile 名（DSH 设置里能看到）。
@@ -82,11 +101,11 @@ cp -r dsh-narrator ~/.dsh/profiles/desktop/node_modules/dsh-narrator
 ```jsonc
 {
   "dependencies": {
-    "dsh-narrator": "file:../../path/to/dsh-narrator"
+    "@weiconghu/dsh-narrator": "file:../../path/to/dsh-narrator"
   },
   "dsh": {
     "profile": {
-      "bundles": ["dsh-narrator"]
+      "bundles": ["@weiconghu/dsh-narrator"]
     }
   }
 }
