@@ -40,10 +40,41 @@ progress-monitor
 
 > v0.12.3 曾打过 tag 与 Release，后来撤掉了；它的全部改动都含在 v0.12.4 里，下面的记录留着当过程稿。
 
-**当前要发**：`v0.12.7`
+**当前要发**：`v0.12.9`
 
 ---
 
+### v0.12.9
+
+**Tag**：`v0.12.9`
+**Title**：`v0.12.9 — 修复换 scope 包名后插件加载失败（设置页不出标签）`
+
+**Release notes**：
+
+```markdown
+## 这个版本修复：改名 @weiconghu/dsh-narrator 后插件完全不加载
+
+现象：安装成功、`node_modules/@weiconghu/dsh-narrator` 目录存在，但设置页
+没有「进度旁白」标签，`/api/narrator/*` 全部 404，功能等于没装。
+
+### 原因
+
+0.12.8 把包从裸名 `dsh-narrator` 改成 scoped 名 `@weiconghu/dsh-narrator`
+（裸名在 npm 已被占用），但有两处还引用旧名：
+
+1. 自带的 `cordis.patch.yml`（bundle patch）：`- insert: - id: narrator,
+   name: 'dsh-narrator'`。宿主按 `entry.name` 去 profile 的 `node_modules`
+   解析包目录，`dsh-narrator` 不存在 → 条目加载失败。
+2. `lib/client.js` 的浏览器模块 id：`window.__ModuleLoader__.load({ id: 'dsh-narrator' })`。
+   宿主按包名挂载浏览器模块，id 与实际包名不一致会导致前端半侧挂不上。
+
+### 修复
+
+两处都改成实际包名 `@weiconghu/dsh-narrator`。已装 0.12.8 的用户升级到
+0.12.9 并重启 DSH 即可；全新安装不受影响（历史上裸名时代一直正确）。
+```
+
+### v0.12.7
 ### v0.12.7
 
 **Tag**：`v0.12.7`

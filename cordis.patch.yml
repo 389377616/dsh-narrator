@@ -1,3 +1,6 @@
 - insert:
     - id: narrator
-      name: 'dsh-narrator'
+      # 必须与 npm 上的实际包名一致：宿主按 entry.name 去包的安装目录解析
+      # 模块。0.12.9 起包名为 @weiconghu/dsh-narrator（裸名 dsh-narrator 已被
+      # 占用）；patch 里若还写旧名，条目会加载失败，设置页不出「进度旁白」。
+      name: '@weiconghu/dsh-narrator'
